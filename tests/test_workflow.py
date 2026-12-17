@@ -139,6 +139,15 @@ class WorkflowTests(unittest.TestCase):
         (root / 'unexpected.env').write_text('not-allowed')
         with self.assertRaises(M.SetupError): M.validate_bundle(root, self.descriptor)
 
+    def test_rc10_v5_manual_is_allowlisted_and_required(self):
+        guide = 'docs/CSC_Platform_User_Guide_EN_AR_v5.html'
+        self.assertIn(guide, M.PAYLOAD_FILES)
+        root = fixture(self.base / 'payload-with-guide')
+        M.validate_bundle(root, self.descriptor)
+        (root / guide).unlink()
+        with self.assertRaisesRegex(M.SetupError, 'Incomplete private installer'):
+            M.validate_bundle(root, self.descriptor)
+
     def test_symlink_payload_refused(self):
         root = fixture(self.base / 'payload')
         try: (root / 'link').symlink_to(root / 'release.json')

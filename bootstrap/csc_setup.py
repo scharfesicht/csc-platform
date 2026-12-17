@@ -34,7 +34,8 @@ HERE = Path(__file__).resolve().parent
 SERVICES = ('api', 'worker', 'migrator', 'gateway', 'postgres', 'cache')
 DEPLOY_FILES = ('cscctl.py', 'compose.yaml', 'nginx.conf', 'cache-entrypoint.sh',
                 'postgres-init.sh', 'runtime-entrypoint.sh')
-DOC_FILES = ('CUSTOMER-QUICKSTART.md', 'DOCKERHUB-DEPLOYMENT.md', 'THIRD-PARTY-NOTICES.md')
+DOC_FILES = ('CUSTOMER-QUICKSTART.md', 'DOCKERHUB-DEPLOYMENT.md', 'THIRD-PARTY-NOTICES.md',
+             'CSC_Platform_User_Guide_EN_AR_v5.html')
 PAYLOAD_FILES = {'release.json', *('deploy/' + n for n in DEPLOY_FILES), *('docs/' + n for n in DOC_FILES)}
 REQUIRED_SECRETS = ('postgres_password', 'migration_password', 'db_password', 'cache_password',
                     'master_key', 'installation_id', 'admin_password', 'runtime_config',
